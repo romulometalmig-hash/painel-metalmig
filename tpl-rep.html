@@ -1963,7 +1963,7 @@ function renderRel(){
  const rp=$('#rl_rp');if(rp)rp.onchange=e=>{RXF.rep=+e.target.value;renderRel()}}
 
 // ===== NVX: Hoje, Orçamentos/perdas, Ocorrências, Concorrência, Queda de valor, Prospectado, menu agrupado, busca única =====
-const NX_VER = 'v278';
+const NX_VER = 'v279';
 const nxLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
 const nxSV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){bigMsg('Não consegui guardar: a memória do navegador está cheia (tente fotos menores).','#B71C1C');return false}};
 const nxK=n=>'metalmig_'+n+'_v1_'+(D.rm?'r':'g');
@@ -3673,7 +3673,7 @@ body.pedfull #lctop,body.pedfull #lcnav,body.pedfull #lctp{display:none!importan
  if(window.__lcC)return;window.__lcC=1;
  const G=!D.rm;
  const E=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
- const NOVS=[{v:'v278',d:'28/11/2026',t:'Aviso de atualizacao em palavras simples',l:[['g','O aviso Chegaram dados do seu outro aparelho agora diz o tipo de informacao em portugues (ex.: paginas dos representantes, candidatos, objetivos) em vez de nomes tecnicos como pg_sig.']]},{v:'v277',d:'28/11/2026',t:'Cor gradual nas bolinhas',l:[['g','Cartao do candidato: as bolinhas clientes ativos, anos como rep. e idade ganham cor gradual do vermelho ao verde forte (so cor, nenhuma bolinha nova). Ao tocar aparece a explicacao das faixas.']]},{v:'v276',d:'28/11/2026',t:'Nota e marcas do candidato',l:[['g','Cartao do candidato: embaixo da bolinha agora aparece nota N/100. No Perfil, as marcas que ele representa voltaram completas, uma por linha.'],['g','Bloco Sobre ele: rotulo Só representante sem o ponto de interrogacao.'],['g','Aprovar e reprovar: o botao recolher cabecalho e o aviso da nuvem nao ficam mais por cima dos botoes Cancelar e Continuar.']]},{v:'v275',d:'28/11/2026',t:'Cabecalho do quadro de candidatos',l:[['g','Cabecalho novo no quadro de candidatos: uma barra so com o titulo, o total e o i de como usar, com setinha para recolher (abre aberto e lembra como voce deixou). Recolhido, mostra so os numeros de cada situacao, que continuam tocaveis.'],['g','Secoes Acoes, Filtros (tambem recolhivel) e Situacao. Nada foi tirado.']]},{v:'v274',d:'28/11/2026',t:'Conserto dos botoes do quadro',l:[['g','Conserto: os botoes Candidatos em Excel, Vagas por regiao, Recolher todos e os filtros (regiao, estado, mesorregiao, DDD, nome) tinham sumido na v271. Voltaram.']]},{v:'v273',d:'28/11/2026',t:'Candidatos novos completos',l:[['g','Candidato novo agora chega com cidade, telefone, marcas e demais dados do Forms completos, e a regiao e a CNAE aparecem (antes ficavam vazias porque o Forms novo chama a coluna de cidade de outro jeito).'],['g','Cidade escrita sem estado passa a achar o estado sozinha. Tirado o simbolo ~ antes do numero de clientes.'],['g','Bloco Sobre ele ganhou a setinha de recolher e agora acha Instagram, LinkedIn, CNPJ e CORE.']]},{v:'v272',d:'28/11/2026',t:'Mapa da região e bloco Sobre ele',l:[['g','Mapa esquematico da mesorregiao no cartao do candidato: bolinhas azuis com o numero de clientes nossos por cidade e bolinhas vazias nas cidades que ele citou.'],['g','Bloco Sobre ele: Instagram, LinkedIn, atividade, CNPJ, e-mail, CORE e maior sonho, vindos do Forms. Dados de candidato so para voce e as diretoras.']]},{v:'v271',d:'28/11/2026',t:'Ficha completa do candidato',l:[['g','A ficha completa (nascimento, equipe, produto, clientes citados, cidades da região e demais respostas do Forms) agora vem sozinha do Google para todo candidato. Cidade escrita incompleta (ex.: so o estado, ou estado por extenso) passa a achar a região e a CNAE do sistema. Tirados os botões Importar CSV e Novo candidato: tudo chega pelo link.']]},{v:'v270',d:'28/11/2026',t:'Aprovar e reprovar candidato',l:[['g','Aprovar: abre a escolha dos clientes da região do candidato. Cada cliente mostra status, classificação, quem já atendeu, 1ª e última compra, pedidos emitidos e valor total. Clientes de representante ativo ficam separados e só passam se você marcar. Depois vem a confirmação e a mensagem pronta de boas-vindas ao time.'],['g','Aprovado: o representante novo entra com código provisório, os clientes marcados passam para ele pelo Repasse, e o cartão ganha o campo Código na fábrica (pendente até você digitar).'],['g','Reprovar: lista de motivos com o motivo sugerido já marcado e observação opcional, só sua.']]},{v:'v269',d:'28/11/2026',t:'Cartão novo do candidato',l:[['g','Candidatos: cartão novo e mais padronizado. Faixa com nota, nome, “Mora em” e data; seis bolinhas sempre iguais (clientes ativos, anos como representante, idade atual com data de nascimento, lojas CNAE na mesorregião, clientes nossos na cidade e na mesorregião), com “sem informação” quando faltar dado e uma setinha para recolher.'],['g','Novos blocos: Equipe, vagas da região em barra, Cidade com os representantes e a contagem de clientes de cada um, Produto que chamou a atenção, Clientes que ele citou, e uma opinião sugerida (só sua) sobre contratar ou não.'],['g','No fim do cartão: Situação e cinco botões iguais (Ficha, Em análise, Aprovar, Reprovar, Reserva), telefone para copiar e Histórico. Saiu o “Mover para…”.']]},
+ const NOVS=[{v:'v279',d:'28/11/2026',t:'Dashboard geral',l:[['g','Dashboard, Painel do representante, Resumo do Gestor e Dashboard dos representantes viraram uma aba so: Dashboard geral, no Hoje, com 3 abas por dentro (Mes agora, Analise, Enviar aos representantes). Filtros juntos no topo com setinha para recolher e o representante escolhido vale nas abas. Setinha para esconder cada quadro e botao Recolher todos. Repeticoes cortadas e explicacao ao tocar nos numeros que mudam de uma aba para outra (ex.: pedidos sem valor).'],['a','Dashboard: setinha para esconder cada quadro e menos repeticao (totais, destaques e faixa de recomprar).']]},{v:'v278',d:'28/11/2026',t:'Aviso de atualizacao em palavras simples',l:[['g','O aviso Chegaram dados do seu outro aparelho agora diz o tipo de informacao em portugues (ex.: paginas dos representantes, candidatos, objetivos) em vez de nomes tecnicos como pg_sig.']]},{v:'v277',d:'28/11/2026',t:'Cor gradual nas bolinhas',l:[['g','Cartao do candidato: as bolinhas clientes ativos, anos como rep. e idade ganham cor gradual do vermelho ao verde forte (so cor, nenhuma bolinha nova). Ao tocar aparece a explicacao das faixas.']]},{v:'v276',d:'28/11/2026',t:'Nota e marcas do candidato',l:[['g','Cartao do candidato: embaixo da bolinha agora aparece nota N/100. No Perfil, as marcas que ele representa voltaram completas, uma por linha.'],['g','Bloco Sobre ele: rotulo Só representante sem o ponto de interrogacao.'],['g','Aprovar e reprovar: o botao recolher cabecalho e o aviso da nuvem nao ficam mais por cima dos botoes Cancelar e Continuar.']]},{v:'v275',d:'28/11/2026',t:'Cabecalho do quadro de candidatos',l:[['g','Cabecalho novo no quadro de candidatos: uma barra so com o titulo, o total e o i de como usar, com setinha para recolher (abre aberto e lembra como voce deixou). Recolhido, mostra so os numeros de cada situacao, que continuam tocaveis.'],['g','Secoes Acoes, Filtros (tambem recolhivel) e Situacao. Nada foi tirado.']]},{v:'v274',d:'28/11/2026',t:'Conserto dos botoes do quadro',l:[['g','Conserto: os botoes Candidatos em Excel, Vagas por regiao, Recolher todos e os filtros (regiao, estado, mesorregiao, DDD, nome) tinham sumido na v271. Voltaram.']]},{v:'v273',d:'28/11/2026',t:'Candidatos novos completos',l:[['g','Candidato novo agora chega com cidade, telefone, marcas e demais dados do Forms completos, e a regiao e a CNAE aparecem (antes ficavam vazias porque o Forms novo chama a coluna de cidade de outro jeito).'],['g','Cidade escrita sem estado passa a achar o estado sozinha. Tirado o simbolo ~ antes do numero de clientes.'],['g','Bloco Sobre ele ganhou a setinha de recolher e agora acha Instagram, LinkedIn, CNPJ e CORE.']]},{v:'v272',d:'28/11/2026',t:'Mapa da região e bloco Sobre ele',l:[['g','Mapa esquematico da mesorregiao no cartao do candidato: bolinhas azuis com o numero de clientes nossos por cidade e bolinhas vazias nas cidades que ele citou.'],['g','Bloco Sobre ele: Instagram, LinkedIn, atividade, CNPJ, e-mail, CORE e maior sonho, vindos do Forms. Dados de candidato so para voce e as diretoras.']]},{v:'v271',d:'28/11/2026',t:'Ficha completa do candidato',l:[['g','A ficha completa (nascimento, equipe, produto, clientes citados, cidades da região e demais respostas do Forms) agora vem sozinha do Google para todo candidato. Cidade escrita incompleta (ex.: so o estado, ou estado por extenso) passa a achar a região e a CNAE do sistema. Tirados os botões Importar CSV e Novo candidato: tudo chega pelo link.']]},{v:'v270',d:'28/11/2026',t:'Aprovar e reprovar candidato',l:[['g','Aprovar: abre a escolha dos clientes da região do candidato. Cada cliente mostra status, classificação, quem já atendeu, 1ª e última compra, pedidos emitidos e valor total. Clientes de representante ativo ficam separados e só passam se você marcar. Depois vem a confirmação e a mensagem pronta de boas-vindas ao time.'],['g','Aprovado: o representante novo entra com código provisório, os clientes marcados passam para ele pelo Repasse, e o cartão ganha o campo Código na fábrica (pendente até você digitar).'],['g','Reprovar: lista de motivos com o motivo sugerido já marcado e observação opcional, só sua.']]},{v:'v269',d:'28/11/2026',t:'Cartão novo do candidato',l:[['g','Candidatos: cartão novo e mais padronizado. Faixa com nota, nome, “Mora em” e data; seis bolinhas sempre iguais (clientes ativos, anos como representante, idade atual com data de nascimento, lojas CNAE na mesorregião, clientes nossos na cidade e na mesorregião), com “sem informação” quando faltar dado e uma setinha para recolher.'],['g','Novos blocos: Equipe, vagas da região em barra, Cidade com os representantes e a contagem de clientes de cada um, Produto que chamou a atenção, Clientes que ele citou, e uma opinião sugerida (só sua) sobre contratar ou não.'],['g','No fim do cartão: Situação e cinco botões iguais (Ficha, Em análise, Aprovar, Reprovar, Reserva), telefone para copiar e Histórico. Saiu o “Mover para…”.']]},
   {v:'v268',d:'26/11/2026',t:'Meus pedidos sempre à vista',l:[['g','Aplicativo de pedidos: no alto da tela ficam sempre dois botões, “🛒 Novo pedido” e “📋 Meus pedidos”. Antes, no computador, não havia como abrir a lista de pedidos lançados.'],['g','Na lista, abas separadas: Todos, ✏️ Rascunhos, 🔒 Enviados e ✔ Digitados. Os digitados ficam na própria aba, para consultar fácil. Nada foi tirado, só separado.']]},
   {v:'v267',d:'26/11/2026',t:'Status dos pedidos: rascunho × enviar',l:[['g','Aplicativo de pedidos: no fim do pedido agora há dois botões. “💾 Salvar rascunho” guarda só no celular (não vai para a fábrica) e “📤 Enviar para a fábrica” pede confirmação e envia.'],['g','Pedido enviado fica travado: não dá para alterar nem apagar (o Google também recusa). Rascunho também não tem botão de apagar.'],['g','Lista “Lançados” com o status de cada pedido: ✏️ Rascunho (vermelho), 🔒 Enviado (ainda não confirmado pela fábrica) e ✔ Digitado (confirmado pela fábrica), com filtros no alto. Rascunho não conta como venda.'],['g','Sistema › Pedidos recebidos agora abre em “Todos”, para nenhum pedido ficar escondido.']]},
   {v:'v266',d:'26/11/2026',t:'Apagar pedido de teste',l:[['g','Sistema › Pedidos recebidos: novo botão “🗑 Apagar” em cada pedido, com confirmação. O pedido sai da sua lista, da página da Débora e da pasta do Google (o PDF vai para a lixeira do Drive, onde fica 30 dias).']]},
@@ -10964,4 +10964,141 @@ setInterval(()=>{ if(!document.hidden) lcDbMarca(); },500);
 }catch(e){console.error('lcDB',e)}})();
 
 
+
+// ===== v279 · Dashboard geral: 1 aba no Hoje com 3 abas por dentro, filtros com setinha, setinha em cada quadro, repetições cortadas =====
+(function(){try{ if(window.__dg279)return;window.__dg279=1;
+ const RM=(typeof D!=='undefined'&&D.rm);
+ const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const VIEWS=['dash','resumo','dashrep'];
+ const st=document.createElement('style');st.id='dg279st';st.textContent=`
+.dg_tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 6px;background:#fff;border-bottom:2px solid #1F4E78;margin:0 0 8px}
+.dg_tab{border:0;border-radius:16px;padding:7px 12px;font:700 13px system-ui,sans-serif;background:#e5e9f0;color:#10233f;cursor:pointer;min-height:36px}
+.dg_tab.on{background:#1F4E78;color:#fff}.dg_tab small{color:#b7791f;font-weight:700}.dg_tab.on small{color:#f5c542}
+.dg_all{margin-left:auto;border:1px solid #b9c6da;background:#f4f7fb;color:#1F4E78;border-radius:14px;padding:5px 10px;font:700 12px system-ui,sans-serif;cursor:pointer;min-height:32px}
+.dg_ar{display:inline-block;width:24px;height:24px;line-height:22px;text-align:center;border-radius:50%;background:#e5e9f0;color:#1F4E78;font:800 13px system-ui,sans-serif;cursor:pointer;margin-right:7px;user-select:none;vertical-align:middle;flex:none}
+.dg_ar:hover{background:#cfd9e8}
+.dg_h,.dg_x{display:none!important}
+.dg_tot{text-align:center;font:600 12.5px system-ui,sans-serif;color:#5b6b82;margin:-2px 0 8px}
+.dg_nt{font:600 11.5px system-ui,sans-serif;color:#5b6b82;margin:6px 0 2px}
+.dg_ver{margin:8px 0 2px;padding:7px 10px;border-radius:8px;background:#eaf2fb;color:#1F4E78;font:700 12.5px system-ui,sans-serif;text-align:center;cursor:pointer}
+.dg_far{border:1px solid #b9c6da;background:#f4f7fb;color:#1F4E78;border-radius:50%;width:30px;height:30px;font:800 14px system-ui,sans-serif;cursor:pointer;flex:none;padding:0}
+.dg_fs{display:none;font:600 12.5px system-ui,sans-serif;color:#5b6b82;align-self:center;flex:1;min-width:0}
+#v2bar.dg_fc>label{display:none!important}#v2bar.dg_fc .dg_fs{display:block}
+.dg_mxw{overflow-x:auto}
+.dg_mxr{display:grid;grid-template-columns:minmax(66px,1fr) repeat(3,minmax(58px,1fr)) repeat(3,minmax(48px,.8fr));border-top:1px solid #e3e9f2;font:10px system-ui,sans-serif;min-width:0;align-items:start}
+.dg_mxr>div{padding:5px 2px;white-space:nowrap;overflow:hidden;text-overflow:clip}.dg_mxr>.l{white-space:normal;font-weight:600;font-size:10px;text-transform:none}.dg_mxr>.v{font-weight:700}.dg_mxr>.c{font-weight:600}
+.dg_mxr.h{background:#eaf1fa;color:#1F4E78;font-weight:700;font-size:9.5px;border-top:0}.dg_mxr.h>div{white-space:normal}
+.dg_mxw .up{color:#15803d}.dg_mxw .dn{color:#c0392b}.dg_mxw .eq{color:#5b6b82}
+`;document.head.appendChild(st);
+ // ---- menu: some Resumo, Painel do representante e Dashboard dos representantes da lista (viram abas de dentro)
+ try{['painel','resumo','dashrep'].forEach(x=>window.LCHID&&window.LCHID.add(x))}catch(e){}
+ const colState=()=>{try{return JSON.parse(LS('metalmig_dg_c','{}'))||{}}catch(e){return{}}};
+ const setCol=(k,v)=>{const s=colState();if(v)s[k]=1;else delete s[k];SS('metalmig_dg_c',JSON.stringify(s))};
+ const txt=e=>(e.textContent||'').replace(/\s+/g,' ').trim();
+ // ---- setinha para recolher um quadro
+ function coll(head,body,key){if(!head||!body.length)return;
+  let ar=head.querySelector(':scope>.dg_ar');const k=VIEW+'|'+key.slice(0,50);
+  const shut=!!colState()[k];
+  if(!ar){ar=document.createElement('span');ar.className='dg_ar';ar.setAttribute('role','button');ar.title='Recolher ou abrir este quadro';head.insertBefore(ar,head.firstChild);
+   ar.onclick=ev=>{ev.stopPropagation();ev.preventDefault();const c=!colState()[k];setCol(k,c);(ar.__b||[]).forEach(x=>x.classList.toggle('dg_h',c));ar.textContent=c?'▸':'▾'}}
+  ar.__b=body;body.forEach(x=>x.classList.toggle('dg_h',shut));ar.textContent=shut?'▸':'▾'}
+ const sibsUntil=(h,sel)=>{const a=[];let e=h.nextElementSibling;while(e&&!e.matches(sel)){a.push(e);e=e.nextElementSibling}return a};
+ function arrows(){const o=document.getElementById('v2out');if(!o)return;
+  o.querySelectorAll('.dsh>h3').forEach(h=>coll(h,sibsUntil(h,'h3'),txt(h).replace(/^[▾▸]\s*/,'')));
+  o.querySelectorAll('.dsh .c.g').forEach(c=>{const g=c.querySelector(':scope>.gt');if(g)coll(g,[...c.children].filter(x=>x!==g),txt(g).replace(/^[▾▸]\s*/,''))});
+  o.querySelectorAll('.v4c').forEach(c=>{const b=c.querySelector(':scope>b');if(b)coll(b,[...c.children].filter(x=>x!==b),txt(b).replace(/^[▾▸]\s*/,''))});
+  o.querySelectorAll('h2').forEach(h=>{if(h.closest('#sasihoje'))return;coll(h,sibsUntil(h,'h2'),txt(h).replace(/^[▾▸]\s*/,''))});
+  const sh=document.getElementById('sasihoje');if(sh){const t=[...sh.querySelectorAll('div')].filter(d=>/^Sasi diz hoje/.test(txt(d))&&txt(d).length<140).pop();if(t&&t.nextElementSibling)coll(t,sibsUntil(t,'.__nada'),'Sasi diz hoje')}}
+ // ---- barra de abas
+ function tabs(){const o=document.getElementById('v2out');if(!o)return;
+  const has=v=>!RM&&!!document.querySelector('#nav [data-v="'+v+'"]');
+  const L=[['dash','📊 Mês agora',''],['resumo','🔎 Análise','só gestor'],['dashrep','📲 Enviar aos representantes','só gestor']].filter(x=>x[0]==='dash'||has(x[0]));
+  let b=o.querySelector(':scope>.dg_tabs');
+  const sig=VIEW+'|'+L.map(x=>x[0]).join(',');
+  if(b&&b.dataset.sig===sig){if(o.firstChild!==b)o.insertBefore(b,o.firstChild);return}
+  if(b)b.remove();
+  b=document.createElement('div');b.className='dg_tabs';b.dataset.sig=sig;
+  if(L.length>1)L.forEach(([v,t,s])=>{const x=document.createElement('button');x.className='dg_tab'+(v===VIEW?' on':'');x.innerHTML=t+(s?' <small>'+s+'</small>':'');x.title=v==='dash'?'O mês de agora: vendas, clientes para agir e destaques':v==='resumo'?'Análise do mês e dos 12 meses, comparações e onde recrutar (só o gestor vê)':'Escolher quais representantes recebem o dashboard (só o gestor vê)';x.onclick=()=>{if(v!==VIEW)setView(v)};b.appendChild(x)});
+  const all=document.createElement('button');all.className='dg_all';all.textContent='▾ Recolher todos';all.title='Recolher ou abrir todos os quadros desta tela de uma vez';
+  all.onclick=()=>{const ars=[...o.querySelectorAll('.dg_ar')];const abrir=ars.some(a=>a.textContent==='▸');ars.forEach(a=>{const sh=a.textContent==='▸';if(abrir===sh)a.click()});all.textContent=abrir?'▾ Recolher todos':'▸ Abrir todos'};
+  b.appendChild(all);o.insertBefore(b,o.firstChild)}
+ // ---- barra de filtros com setinha + representante igual nas abas + só quem tem cliente
+ function filtros(){const bar=document.getElementById('v2bar');if(!bar||!(VIEW==='dash'||VIEW==='resumo'))return;
+  if(!bar.querySelector(':scope>.dg_far')){const f=document.createElement('button');f.className='dg_far';f.title='Recolher ou abrir os filtros';
+   const s=document.createElement('span');s.className='dg_fs';
+   f.onclick=()=>{const c=!bar.classList.contains('dg_fc');bar.classList.toggle('dg_fc',c);SS('metalmig_dg_f',c?'1':'0');f.textContent=c?'▸':'▾';resumoF()};
+   bar.insertBefore(s,bar.firstChild);bar.insertBefore(f,bar.firstChild)}
+  const f=bar.querySelector(':scope>.dg_far');const c=LS('metalmig_dg_f','0')==='1';if(bar.classList.contains('dg_fc')!==c&&!bar.__dgt){bar.classList.toggle('dg_fc',c)}bar.__dgt=1;f.textContent=bar.classList.contains('dg_fc')?'▸':'▾';
+  resumoF();
+  const sel=document.getElementById('ds_rep')||document.getElementById('r_rep');
+  if(sel){[...sel.options].forEach(op=>{const m=/\((\d+) clientes?\)/.exec(op.getAttribute('label')||'');if(m&&+m[1]===0&&op.value!=='0'&&!op.selected)op.remove()});
+   if(!sel.__dg){sel.__dg=1;const v=LS('metalmig_dg_rep',null);
+    if(v!=null&&sel.value!==v&&[...sel.options].some(o=>o.value===v)){sel.value=v;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+    sel.addEventListener('change',()=>SS('metalmig_dg_rep',sel.value))}}}
+ function resumoF(){const bar=document.getElementById('v2bar');if(!bar)return;const s=bar.querySelector('.dg_fs');if(!s)return;
+  s.textContent=[...bar.querySelectorAll(':scope>label')].map(l=>{const se=l.querySelector('select');const n=(l.firstChild&&l.firstChild.nodeType===3?l.firstChild.nodeValue:'').trim();return n+': '+(se&&se.selectedIndex>=0?se.options[se.selectedIndex].text:'')}).join(' · ')}
+ // ---- Mês agora: cortes das repetições + pedidos contados por número de pedido
+ function mesAgora(){const o=document.getElementById('v2out');if(!o||VIEW!=='dash')return;const dsh=o.querySelector('.dsh');if(!dsh)return;
+  const al=dsh.querySelector(':scope>.al');if(al)al.classList.add('dg_x');
+  // totais repetidos nos gráficos
+  const gh=[...dsh.querySelectorAll(':scope>h3')].find(h=>/GR[ÁA]FICOS DO M/i.test(h.textContent));
+  const cards=[...dsh.querySelectorAll('.c.g')];
+  if(gh&&!dsh.querySelector('.dg_tot')){const ce=cards.find(c=>/estado/i.test(txt(c.querySelector('.gt')||c)))||cards[cards.length-1];
+   if(ce){const tt=ce.querySelector('.tt'),sv=[...ce.querySelectorAll('svg text')].map(x=>x.textContent.trim()).find(x=>/^R\$/.test(x));
+    if(tt){const ln=(tt.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean),pc=[];for(let i=0;i+1<ln.length;i+=2)pc.push(ln[i]+' '+ln[i+1]);
+     if(pc.length){const d=document.createElement('div');d.className='dg_tot';d.textContent='Total do mês: '+(sv?sv+' vendido · ':'')+pc.join(' · ');gh.after(d)}}}}
+  cards.forEach(c=>{const tt=c.querySelector('.tt');if(tt)tt.classList.add('dg_x');c.querySelectorAll('svg text').forEach(x=>{const s=x.textContent.trim();if(/^R\$/.test(s)||/^vendido$/i.test(s))x.style.display='none'})});
+  // cartão clientes que compraram: só o número (o gráfico logo abaixo mostra o resto)
+  dsh.querySelectorAll('.k>.c').forEach(c=>{const s=c.querySelector('small');if(s&&/^CLIENTES QUE COMPRARAM/i.test(s.textContent)){c.querySelectorAll('i,.bar2').forEach(x=>x.classList.add('dg_x'));c.title='Clientes que compraram no mês. A divisão entre quem comprou e quem ainda não comprou está no gráfico Carteira ativa.'}});
+  // destaques: sai o que é o 1º lugar dos gráficos
+  const dh=[...dsh.querySelectorAll(':scope>h3')].find(h=>/DESTAQUES DO M/i.test(h.textContent));
+  if(dh){const bx=dh.nextElementSibling;if(bx){let n=0;bx.querySelectorAll('.tp').forEach(r=>{const t=txt(r);if((/Produto mais vendido/.test(t)&&!/quantidade/.test(t))||/Cidade que mais comprou/.test(t)||/Representante que mais vendeu/.test(t)||/sem pedido no m/i.test(t)){r.classList.add('dg_x');n++}});
+    if(n&&!bx.querySelector('.dg_nt')){const d=document.createElement('div');d.className='dg_nt';d.textContent='Produto, cidade e representante que mais venderam: é o 1º lugar de cada gráfico acima.'+(!RM&&document.querySelector('#nav [data-v="resumo"]')?' Representantes sem pedido no mês: aba Análise.':'');bx.appendChild(d)}}}
+  // explicação ao tocar: pedidos e ticket médio
+  dsh.querySelectorAll('.k>.c').forEach(c=>{const t=txt(c);if(/^PEDIDOS/i.test(t))c.title='Conta só pedidos com valor positivo. A aba Análise conta também os pedidos sem valor (ex.: valor zero), por isso lá o número pode ser maior.';else if(/^TICKET/i.test(t))c.title='Valor vendido dividido pelos pedidos com valor. Na aba Análise o cálculo inclui os pedidos sem valor, por isso o ticket lá pode ser menor.'});
+  // atalho dos gráficos para a tabela completa da Análise (só gestor)
+  if(!RM&&document.querySelector('#nav [data-v="resumo"]')){const M={'Vendido por produto':['PRODUTOS — 10 MAIS','Ver tabela completa: 10 produtos mais vendidos'],'Vendido por cidade':['CIDADES ONDE','Ver tabela completa: cidades onde vendeu'],'Vendido por representante':['REPRESENTANTES ATIVOS COM PEDIDO','Ver tabela completa: representantes com pedido no mês']};
+   cards.forEach(c=>{const g=c.querySelector('.gt');const m=g&&M[txt(g).replace(/^[▾▸]\s*/,'')];if(m&&!c.querySelector('.dg_ver')){const d=document.createElement('div');d.className='dg_ver';d.textContent='▸ '+m[1];d.onclick=()=>{try{sessionStorage.setItem('dg_go',m[0])}catch(e){window.__dgGo=m[0]}setView('resumo')};c.appendChild(d)}})}}
+ // ---- Análise: cortes das repetições
+ const pn=s=>{const m=String(s).replace(/R\$\s*/,'').replace(/\./g,'').replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null};
+ function analise(){const o=document.getElementById('v2out');if(!o||VIEW!=='resumo')return;const rs=o.querySelector('.rs');if(!rs)return;
+  // Sasi diz hoje: representantes novos já aparecem no Mês agora
+  const sh=document.getElementById('sasihoje');if(sh)[...sh.querySelectorAll('div')].forEach(d=>{const t=txt(d);if(/^🆕/.test(t)&&/Representantes novos/.test(t)&&t.length<260)d.classList.add('dg_x')});
+  // Sugestão: nomes aparecem em Sugestões, mais abaixo
+  rs.querySelectorAll('.rs-b p').forEach(p=>{if(/^💡 Sugest/.test(txt(p))&&/\(antes atendiam:/.test(p.innerHTML)&&!p.dataset.dg){p.dataset.dg=1;p.innerHTML=p.innerHTML.replace(/\s*\(antes atendiam:[^)]*\)/g,'');p.title='Os nomes de quem atendia antes estão em Sugestões e em Onde contratar, mais abaixo.'}});
+  // Números do mês: uma tabela só (cartões + tabela do mês viram uma matriz)
+  const g=rs.querySelector(':scope>.rs-g');if(g&&!g.dataset.dg){try{
+   const cs=[...g.querySelectorAll(':scope>.rs-k')].map(k=>(k.innerText||'').split('\n').map(x=>x.trim()).filter(Boolean));
+   const tb=rs.querySelector(':scope>.rs-2');const mt=tb&&tb.children[0]&&tb.children[0].querySelector('table');
+   const info={};if(mt)[...mt.rows].forEach(r=>{const cl=[...r.cells].map(c=>{const t=[...c.childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue.trim()).filter(Boolean);return t.length?t[t.length-1]:txt(c)});info[(cl[0]||'').toLowerCase()]=cl});
+   const hd=mt&&mt.rows[0]?[...mt.rows[0].cells].map(txt):[];
+   const MAP={'valor vendido':'vendido','peças':'peças','pedidos':'pedidos','clientes atendidos':'clientes','representantes com pedido':'representantes','clientes novos':'novos','clientes que inativaram':'inativados'};
+   const IC={'pedidos':1,'ticket médio / pedido':1,'representantes com pedido':1,'clientes novos':1,'clientes reativados':1,'clientes que inativaram':1};
+   const TP={'pedidos':'Aqui contam também os pedidos sem valor (ex.: valor zero). Na aba Mês agora só entram pedidos com valor, por isso lá o número pode ser menor.','ticket médio / pedido':'Valor vendido dividido por todos os pedidos, inclusive os sem valor. Na aba Mês agora o cálculo usa só pedidos com valor, por isso lá o ticket pode ser maior.'};
+   if(cs.length<8||hd.length<4)throw 0;
+   const val={};const rowsA=cs.map(c=>{const nm=c[0].replace(/\s*(🆕|↺|⏸️?)\s*/g,'').trim();const lo=nm.toLowerCase();const get=lab=>{const i=c.findIndex(x=>x.toLowerCase().startsWith(lab));return i>=0?c[i+1]:'—'};
+    const y=info[MAP[lo]]||null;const r={n:nm,l:lo,v:c[1],m:get('mês ant'),a:get('mesmo mês'),d:get('média 12'),y1:y?y[1]:'—',y2:y?y[2]:'—'};val[lo]=r;return r});
+   const V=lo=>val[lo];
+   const pm=V('valor vendido'),pc=V('peças'),pd=V('pedidos');
+   ['y1','y2','v'].forEach(k=>{const vv=pn(pm[k]),pp=pn(pc[k]),oo=pn(pd[k]);
+    const pr=val['preço médio (r$/peça)'],tk=val['ticket médio / pedido'];
+    if(pr&&k!=='v'&&vv&&pp)pr[k]='R$ '+(vv/pp).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    if(tk&&k!=='v'&&vv&&oo)tk[k]='R$ '+Math.round(vv/oo).toLocaleString('pt-BR')});
+   const col=s=>/▲/.test(s)?'up':/▼/.test(s)?'dn':'eq';
+   const h3=hd.slice(1,4);
+   const html='<div class="dg_mxw"><div class="dg_mxr h"><div>Métrica</div><div>'+h3[0]+'</div><div>'+h3[1]+'</div><div>'+h3[2]+'</div><div>mês ant.</div><div>ano ant.</div><div>média 12M</div></div>'+
+    rowsA.map(r=>'<div class="dg_mxr" title="'+(IC[r.l]===1?(TP[r.l]||'Este número pode ser diferente do mesmo assunto na aba Mês agora: as duas telas contam por regras diferentes.'):'')+'"><div class="l">'+r.n.replace(/representantes/i,'Repres.')+(IC[r.l]===1?' ⓘ':'')+'</div><div class="c">'+r.y1+'</div><div class="c">'+r.y2+'</div><div class="v">'+r.v+'</div><div class="c '+col(r.m)+'">'+r.m+'</div><div class="c '+col(r.a)+'">'+r.a+'</div><div class="c '+col(r.d)+'">'+r.d+'</div></div>').join('')+'</div>';
+   g.dataset.dg=1;g.style.display='block';g.style.padding='8px';g.innerHTML=html;
+   const t0=tb.children[0];t0.classList.add('dg_x');
+   const h2=[...rs.children].find(e=>e.tagName==='H2'&&/COMPARATIVO DE 3 ANOS/.test(e.textContent));if(h2&&!/12 MESES/.test(h2.textContent)&&h2.lastChild&&h2.lastChild.nodeType===3)h2.lastChild.nodeValue=h2.lastChild.nodeValue.trim()+' · 12 MESES';
+   const hN=[...rs.children].find(e=>e.tagName==='H2'&&/N[ÚU]MEROS DO M/.test(txt(e)));if(hN&&hN.lastChild&&hN.lastChild.nodeType===3)hN.lastChild.nodeValue='NÚMEROS DO MÊS E COMPARATIVO COM OS ANOS';
+  }catch(e){if(e!==0)console.error('dg matriz',e)}}
+  // atalho vindo do Mês agora
+  let go=null;try{go=sessionStorage.getItem('dg_go')}catch(e){go=window.__dgGo}
+  if(go){const h=[...o.querySelectorAll('h2')].find(e=>txt(e).replace(/^[▾▸]\s*/,'').toUpperCase().startsWith(go));if(h){try{sessionStorage.removeItem('dg_go')}catch(e){window.__dgGo=null}const a=h.querySelector('.dg_ar');if(a&&a.textContent==='▸')a.click();setTimeout(()=>h.scrollIntoView({behavior:'smooth',block:'start'}),150)}}}
+ function tick(){try{if(typeof VIEW==='undefined'||!VIEWS.includes(VIEW)||!document.getElementById('v2out'))return;
+  mesAgora();analise();tabs();arrows();filtros();
+  const b=document.querySelector('#nav [data-v="dash"]');if(b&&!/geral/.test(b.textContent))b.textContent='📊 Dashboard geral'}catch(e){console.error('dg tick',e)}}
+ setInterval(tick,700);
+}catch(e){console.error('dg279',e)}})();
 </script></body></html>
