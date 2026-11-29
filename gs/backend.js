@@ -1,6 +1,6 @@
 // MM-BACKEND
 // Caixa de correio Metalmig - cole em script.google.com e implante como Aplicativo da Web
-const VERSAO='v302';
+const VERSAO='v316';
 const PASTA='Backups Metalmig';
 const PASTA_PED='Pedidos recebidos';   // pedidos dos representantes (PDF + dados)
 
@@ -130,9 +130,11 @@ function candFicha_(nome){
   return [];
 }
 function doPost(e){
-  const lock=LockService.getScriptLock();lock.waitLock(20000);
+  var lock=null;   // v316: só quem grava espera na fila; as leituras passam direto
   try{
     const b=JSON.parse(e.postData.contents);
+    const LEIT_={cand_get:1,cand_ficha:1,retorno_get:1,sbbk_lista:1,sbbk_get:1,visto_lista:1,gfotos:1,gfoto:1,ped_st:1,obj_get:1,tarefas_get:1};
+    if(!LEIT_[b.t]){lock=LockService.getScriptLock();lock.waitLock(30000)}
     const f=pasta_(),agora=Date.now(),hoje=Utilities.formatDate(new Date(),'America/Sao_Paulo','yyyy-MM-dd');
     if(b.t==='cand_get'){      // gestor: lista de candidatos (so dados basicos)
       if(b.k!==CHAVE_GESTOR)return resp_({ok:false,erro:'chave'});
@@ -147,9 +149,9 @@ function doPost(e){
       const a=arq_(f,'gestor_sync.json');let cur={ls:{},ts:{}};if(a){try{cur=JSON.parse(a.getBlob().getDataAsString())}catch(x){}}
       cur=mergeGsync_(cur,b.dados,+b.last||0);const txt=JSON.stringify(cur);
       grava_(f,'gestor_sync.json',txt);
-      const dn='gestor_sync_'+hoje+'.json';if(!arq_(f,dn))f.createFile(dn,txt,MimeType.PLAIN_TEXT);
+      const dn='gestor_sync_'+hoje+'.json';const novoG=!arq_(f,dn);if(novoG)f.createFile(dn,txt,MimeType.PLAIN_TEXT);
       fotoG_(f,txt,agora);   // v195: foto datada a cada 2 horas, só se algo mudou
-      limpaG_(f);return resp_({ok:true,ts:agora,dados:cur});
+      if(novoG)limpaG_(f);return resp_({ok:true,ts:agora,dados:cur});
     }
     if(b.t==='reat_idx'){      // gestor informa quais clientes estão em acompanhamento (para o aviso por e-mail)
       if(b.k!==CHAVE_GESTOR)return resp_({ok:false,erro:'chave'});
@@ -230,8 +232,8 @@ function doPost(e){
       const nm='rep_sync_'+c+'.json',a=arq_(f,nm);let cur={ls:{},ts:{}};if(a){try{cur=JSON.parse(a.getBlob().getDataAsString())}catch(x){}}
       cur=mergeGsync_(cur,b.dados,+b.last||0);cur.visto=agora;const txt=JSON.stringify(cur);
       grava_(f,nm,txt);
-      const dn='rep_sync_'+c+'_'+hoje+'.json';if(!arq_(f,dn))f.createFile(dn,txt,MimeType.PLAIN_TEXT);
-      try{const lim=agora-30*864e5,it=f.searchFiles('title contains "rep_sync_'+c+'_"');while(it.hasNext()){const x=it.next();if(x.getDateCreated().getTime()<lim)x.setTrashed(true)}}catch(x){}
+      const dn='rep_sync_'+c+'_'+hoje+'.json';const novoR=!arq_(f,dn);if(novoR)f.createFile(dn,txt,MimeType.PLAIN_TEXT);
+      if(novoR)try{const lim=agora-30*864e5,it=f.searchFiles('title contains "rep_sync_'+c+'_"');while(it.hasNext()){const x=it.next();if(x.getDateCreated().getTime()<lim)x.setTrashed(true)}}catch(x){}
       return resp_({ok:true,ts:agora,dados:cur});
     }
     if(b.t==='recado'){       // v196: recado do gestor para o representante, com "li"
@@ -285,13 +287,13 @@ function doPost(e){
     const txt=JSON.stringify({rep:cod,nome:String(b.nome||''),ts:agora,tipo:b.t,dados:b.dados});
     if(b.t==='backup'){
       grava_(f,'backup_'+cod+'.json',txt);
-      const dn='backup_'+cod+'_'+hoje+'.json';if(!arq_(f,dn))f.createFile(dn,txt,MimeType.PLAIN_TEXT);
-      limpa_(f,cod);
+      const dn='backup_'+cod+'_'+hoje+'.json';const novoB=!arq_(f,dn);if(novoB)f.createFile(dn,txt,MimeType.PLAIN_TEXT);
+      if(novoB)limpa_(f,cod);
     }else if(b.t==='pacote'){grava_(f,'pacote_'+cod+'.json',txt)}
     else return resp_({ok:false,erro:'tipo'});
     return resp_({ok:true,ts:agora});
   }catch(err){return resp_({ok:false,erro:String(err)})}
-  finally{lock.releaseLock()}
+  finally{if(lock)lock.releaseLock()}
 }
 
 function doGet(e){
