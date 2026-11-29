@@ -11899,8 +11899,9 @@ const MS3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 const mesAno=k=>MS3[k%12]+'/'+Math.floor(k/12);
 const LNc=new Map();
 const LN=p=>{if(LNc.has(p))return LNc.get(p);let s=nice(String((D.pg&&D.pg[p])||'')).replace(/^LINHA\s+/i,'').trim().toLowerCase().replace(/(^|[\s|,\/-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\s(De|Da|Do|E|Dos|Das|Para|Em)\s/g,m=>m.toLowerCase()).replace(/,(\S)/g,', $1').replace(/\s*\|\s*/g,' · ').replace(/^De\s+/,'');LNc.set(p,s);return s};
-function repCnt(code){const s=new Set();try{(D.rt||[]).forEach(t=>{if(+t.t===+code)s.add(String(t.c))})}catch(e){}
- try{const R0=JSON.parse(localStorage.getItem('metalmig_reat_v1')||'null');if(R0&&R0.t)Object.keys(R0.t).forEach(k=>{(R0.t[k]||[]).forEach(t=>{if(t&&+t.cod===+code&&t.dest!=='ina')s.add(String(k))})})}catch(e){}
+function repCnt(code){const s=new Set();
+ try{const R0=JSON.parse(localStorage.getItem('metalmig_reat_v1')||'null');if(R0&&R0.t)Object.keys(R0.t).forEach(k=>{const a=R0.t[k]||[],t=a[a.length-1];if(t&&(t.dest==='rep'||t.dest==='bo')&&+t.cod===+code&&['aguard','acomp','vendeu','sem','recusou'].includes(t.st))s.add('c'+k)})}catch(e){}
+ try{(window.lcProsp&&lcProsp.load?lcProsp.load():[]).forEach(q=>{if(q&&q.rq&&+q.rep===+code)s.add('p'+(q.id||q.nome||s.size))})}catch(e){}
  return s.size}
 function subsNovos(cod,ina){let c=0;try{c=repCnt(cod)}catch(e){}
  const s1=`<div class="sp"><b>Clientes repassados pela Metalmig.</b> ${c>0?`A Metalmig já enviou ${c} cliente${c===1?'':'s'} para você. Abra Clientes → Clientes repassados pela Metalmig e registre o retorno de cada um.`:'Quando a Metalmig enviar clientes para você, eles aparecem em Clientes → Clientes repassados pela Metalmig.'}</div>`;
