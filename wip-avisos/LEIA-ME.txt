@@ -14,3 +14,11 @@ PUBLICADO no main em 29/11/2026. Ligado no mesmo dia para todos os representante
 Testes de ida e volta feitos com chaves temporarias (rep 99999), ja apagadas.
 Para ligar: trocar "push": [] por "push": [20002, 20019] (exemplo) no drive.json e publicar.
 Para desligar: voltar para "push": [].
+
+v300 a v303 (29/11/2026) — publicadas no main, testadas ida e volta antes de cada publicação.
+- Build: SENHA_PAG=<senha das páginas> python3 wip-avisos/build30X.py  (ferramentas/cripto_pag.py abre e regrava as páginas protegidas; a senha nunca vai para o git)
+- v300: Edge Function aviso-pedido (recebido / digitado / novo / teste_eq). Papel "retag" (Débora) em sb_chaves, só para avisos.
+- v301: painel Saúde da sincronização (Sistema › Saúde do sistema), substitui o quadro antigo da v289.
+- v302: sb_backup (exportar/restaurar, só gestor) + gs/backend.js v302 (sbbk_salvar/lista/get, ?a=versao).
+        O painel faz a cópia sozinho 1x por dia. Agendamento sem ninguém abrir: rodar instalarBackupSupabase() no Apps Script (opcional).
+- v303: sb_push_eq (aparelhos da equipe, rep='eq:<nome>'); aviso "Chegou um pedido novo" sem dados; sw.js abre com ?abrir=.
