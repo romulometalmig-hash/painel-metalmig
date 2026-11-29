@@ -9,4 +9,4 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(_)
  e.waitUntil(self.registration.showNotification(t,o))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const dd=e.notification.data||{},u=dd.u||'./',a=dd.a||'';
  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if(c.url&&c.url.indexOf(u.split('#')[0].split('?')[0])>=0&&'focus' in c){try{c.postMessage({push:'abrir',a})}catch(_){}return c.focus()}}
-  return clients.openWindow(u+(a?'#abrir-'+a:''))}))});
+  return clients.openWindow(u+(a?(u.indexOf('?')>=0?'&':'?')+'abrir='+a+'#abrir-'+a:''))}))});   // v303: ?abrir= também (o painel troca o # ao abrir)
