@@ -11881,7 +11881,7 @@ function geral(res){const A=res.all.filter(x=>x.v60>0&&x.nota!=null);const n=A.l
  const cit=new Map();res.all.forEach(x=>x.cit.forEach((v,c)=>cit.set(c,1)));const ufs=new Set();cit.forEach((v,c)=>ufs.add(String(c).split('/').pop().trim().toUpperCase()));
  const first=Math.min(...res.all.map(x=>x.first)),last=Math.max(...res.all.map(x=>x.last));
  return {nome:'GERAL · TODOS OS REPRESENTANTES',geral:1,nota,pn,parts,n,N:res.all.length,t:S(x=>x.t),a:S(x=>x.a),i:S(x=>x.i),v60:S(x=>x.v60),vp:S(x=>x.vp),vPer:S(x=>x.vPer),vPer2:S(x=>x.vPer2),oPer:S(x=>x.oPer.size),oPer2:S(x=>x.oPer2.size),cidades:cit.size,ufs:ufs.size,first,last,dsl:0}}
-window.lcN9={calc,mkPer,W,LAB,pdfHtml:(...a)=>htmlNota(...a),estHtml:(...a)=>htmlEst(...a),forRep:r=>{try{const res=calc(mkPer({ano:'',mes:'',sem:''}));const x=res.all.find(z=>z.r===r);return x&&x.nota!=null?x:null}catch(e){return null}}};
+window.lcN9={calc,mkPer,W,LAB,pdfHtml:async(...a)=>{await loadDonos();return htmlNota(...a)},estHtml:async(...a)=>{await loadDonos();return htmlEst(...a)},forRep:r=>{try{const res=calc(mkPer({ano:'',mes:'',sem:''}));const x=res.all.find(z=>z.r===r);return x&&x.nota!=null?x:null}catch(e){return null}}};
 // ---------- filtros ----------
 const FK='metalmig_repterm_filtro_v1';
 const loadFS=()=>{try{const v=JSON.parse(localStorage.getItem(FK)||'null');if(v&&typeof v==='object')return Object.assign({rep:'',ano:'',mes:'',sem:''},v)}catch(e){}return {rep:'',ano:'',mes:'',sem:''}};
@@ -11900,13 +11900,15 @@ const MS3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 const mesAno=k=>MS3[k%12]+'/'+Math.floor(k/12);
 const LNc=new Map();
 const LN=p=>{if(LNc.has(p))return LNc.get(p);let s=nice(String((D.pg&&D.pg[p])||'')).replace(/^LINHA\s+/i,'').trim().toLowerCase().replace(/(^|[\s|,\/-])([a-zà-ú])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\s(De|Da|Do|E|Dos|Das|Para|Em)\s/g,m=>m.toLowerCase()).replace(/,(\S)/g,', $1').replace(/\s*\|\s*/g,' · ').replace(/^De\s+/,'');LNc.set(p,s);return s};
+let DONOS=null;async function loadDonos(){DONOS=null;try{const r=await fetch(new URL('lojas_donos.json?t='+Date.now(),location.href).href,{cache:'no-store'});if(r.ok)DONOS=await r.json()}catch(e){}}
+function lojasTxt(cod){const n=DONOS&&DONOS.qtd?(DONOS.qtd[cod]||0):0;return n>0?` Hoje há ${n} loja${n===1?'':'s'} nova${n===1?'':'s'} esperando por você.`:''}
 function repCnt(code){const s=new Set();
  try{const R0=JSON.parse(localStorage.getItem('metalmig_reat_v1')||'null');if(R0&&R0.t)Object.keys(R0.t).forEach(k=>{const a=R0.t[k]||[],t=a[a.length-1];if(t&&(t.dest==='rep'||t.dest==='bo')&&+t.cod===+code&&['aguard','acomp','vendeu','sem','recusou'].includes(t.st))s.add('c'+k)})}catch(e){}
  try{(window.lcProsp&&lcProsp.load?lcProsp.load():[]).forEach(q=>{if(q&&q.rq&&+q.rep===+code)s.add('p'+(q.id||q.nome||s.size))})}catch(e){}
  return s.size}
 function subsNovos(cod,ina){let c=0;try{c=repCnt(cod)}catch(e){}
  const s1=`<div class="sp"><b>Clientes repassados pela Metalmig.</b> ${c>0?`A Metalmig já enviou ${c} cliente${c===1?'':'s'} para você. Abra Clientes → Clientes repassados pela Metalmig e registre o retorno de cada um.`:'Quando a Metalmig enviar clientes para você, eles aparecem em Clientes → Clientes repassados pela Metalmig.'}</div>`;
- const s2=`<div class="sp"><b>Lojas novas da Receita Federal.</b> Essas informações vêm direto do site da Receita Federal para o nosso sistema. Na aba Lojas novas da Receita você vê as lojas novas perto dos seus clientes e aborda. Cada loja aparece para um representante só, para ninguém ser chamado por dois.</div>`;
+ const s2=`<div class="sp"><b>Lojas novas da Receita Federal.</b> Essas informações vêm direto do site da Receita Federal para o nosso sistema. Na aba Lojas novas da Receita você vê as lojas novas perto dos seus clientes e aborda. Cada loja aparece para um representante só, para ninguém ser chamado por dois.${lojasTxt(cod)}</div>`;
  const s3=ina>0?`<div class="sp"><b>Clientes inativos.</b> Você tem ${ina} cliente${ina===1?'':'s'} sem comprar há mais de 6 meses. Retomar o contato com eles também pode abrir pedidos.</div>`:'';
  return s1+s2+s3}
 function bch(x,sem){if(x.geral||sem||!x.best)return [];const b=x.best,cur=x.vm||0,p=Math.round(100*cur/b.v);let d={t:'',c:'mu'},s;
@@ -12001,7 +12003,7 @@ function htmlNota0(x,res,per){const nm=tc1(String(x.nome).split(' ')[0]),n=x.not
  if(P('Novos').v<70){let c=0;try{c=repCnt(D.reps[x.r][0])}catch(e){}
   const l1=x.nov?`${x.nov} cliente${x.nov===1?'':'s'} novo${x.nov===1?'':'s'} nesses 60 dias.`:(x.lastNovo?`Nenhum cliente novo nesses 60 dias. O último foi em ${dd3(x.lastNovo)}.`:'Ainda sem cliente novo registrado.');
   const s1=`<div class="sp"><b>Clientes repassados pela Metalmig.</b> ${c>0?`A Metalmig já enviou ${c} cliente${c===1?'':'s'} para você. Abra Clientes → Clientes repassados pela Metalmig e registre o retorno de cada um.`:'Quando a Metalmig enviar clientes para você, eles aparecem em Clientes → Clientes repassados pela Metalmig.'}</div>`;
-  const s2=`<div class="sp"><b>Lojas novas da Receita Federal.</b> Essas informações vêm direto do site da Receita Federal para o nosso sistema. Na aba Lojas novas da Receita você vê as lojas novas perto dos seus clientes e aborda. Cada loja aparece para um representante só, para ninguém ser chamado por dois.</div>`;
+  const s2=`<div class="sp"><b>Lojas novas da Receita Federal.</b> Essas informações vêm direto do site da Receita Federal para o nosso sistema. Na aba Lojas novas da Receita você vê as lojas novas perto dos seus clientes e aborda. Cada loja aparece para um representante só, para ninguém ser chamado por dois.${lojasTxt((D.reps[x.r]||[])[0])}</div>`;
   const s3=x.ina>0?`<div class="sp"><b>Clientes inativos.</b> Você tem ${x.ina} cliente${x.ina===1?'':'s'} sem comprar há mais de 6 meses. Retomar o contato com eles também pode abrir pedidos.</div>`:'';
   oi.push(`<div class="oi${oi.length?'':' f'}">${sqn(P('Novos'))}<div class="oix"><b>Clientes novos</b><span>${l1}</span>${s1}${s2}${s3}</div></div>`)}
  x.parts.filter(p=>!['Tempo','Qual','Novos'].includes(p.k)&&p.v<45).sort(gn).slice(0,2).forEach(p=>oi.push(`<div class="oi">${sqn(p)}<div class="oix"><b>${p.label==='Vendido (60 dias)'?'Vendido':p.label==='Mês × anterior'?'Mês contra o mês anterior':p.label==='Crescimento 60 dias'?'Crescimento dos 60 dias':p.label}</b><span>${E(DICA[p.k])}</span></div></div>`));
@@ -12058,7 +12060,7 @@ window.lcN9Render=function(o,H){
  o.querySelectorAll('.n9nm').forEach(b=>{if(b.dataset.r==='')return;b.onclick=()=>{H.ST.sel=+b.dataset.r;window.scrollTo(0,0);H.card(o)}});
  o.querySelectorAll('.n9q').forEach(b=>b.onclick=()=>{const c=b.closest('.n9c'),id=b.dataset.r,k=b.dataset.k,d=c.querySelector('.n9d'),was=b.classList.contains('sel');c.querySelectorAll('.n9q').forEach(q=>q.classList.remove('sel'));if(was){d.hidden=true;return}b.classList.add('sel');const x=id==='G'?res.geral:res.all.find(z=>String(z.r)===id),p=x.parts.find(z=>z.k===k);d.innerHTML=`<b>${p.label}: ${p.v}</b> · toque de novo para fechar<br>${p.ex}`;d.hidden=false});
  o.querySelectorAll('.n9pdf').forEach(b=>b.onclick=async e=>{e.stopPropagation();const old=b.innerHTML;b.disabled=true;b.innerHTML='⏳';
-  try{let html,nome,ttl;
+  try{await loadDonos();let html,nome,ttl;
    if(b.dataset.est){const x=ES.get(b.dataset.est);html=htmlEst(x.est);nome='Estreia_'+slug(x.nome)+'_'+new Date(per.ref*864e5).toISOString().slice(0,10)+'.pdf';ttl='Estreia · '+x.nome}
    else if(b.dataset.r==='G'){html=htmlGeral(res,per);nome='Desempenho_Geral_'+new Date(per.ref*864e5).toISOString().slice(0,10)+'.pdf';ttl='Desempenho geral da equipe'}
    else{const x=res.all.find(z=>String(z.r)===b.dataset.r);html=htmlNota(x,res,per);nome='Desempenho_'+slug(x.nome)+'_'+new Date(per.ref*864e5).toISOString().slice(0,10)+'.pdf';ttl='Desempenho · '+x.nome}
