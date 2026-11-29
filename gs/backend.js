@@ -1,6 +1,6 @@
 // MM-BACKEND
 // Caixa de correio Metalmig - cole em script.google.com e implante como Aplicativo da Web
-const VERSAO='v267';
+const VERSAO='v302';
 const PASTA='Backups Metalmig';
 const PASTA_PED='Pedidos recebidos';   // pedidos dos representantes (PDF + dados)
 
@@ -209,6 +209,19 @@ function doPost(e){
       Object.keys(m).forEach(function(c){if(!/^\d+$/.test(c))return;const v=String(m[c]||'').trim().toLowerCase();if(!v)delete cur[c];else if(mailOk_(v))cur[c]=v});
       grava_(f,'emails_reps.json',JSON.stringify(cur));return resp_({ok:true,emails:cur});
     }
+    if(b.t==='sbbk_salvar'){  // v302: cópia diária dos dados da nuvem (Supabase) no Drive, uma por dia, guarda 30 dias
+      if(b.k!==CHAVE_GESTOR)return resp_({ok:false,erro:'chave'});
+      return resp_(sbbkSalva_(b.dados,b.por));
+    }
+    if(b.t==='sbbk_lista'){   // v302: lista as cópias guardadas
+      if(b.k!==CHAVE_GESTOR)return resp_({ok:false,erro:'chave'});
+      return resp_({ok:true,lista:sbbkLista_()});
+    }
+    if(b.t==='sbbk_get'){     // v302: devolve uma cópia para restaurar
+      if(b.k!==CHAVE_GESTOR)return resp_({ok:false,erro:'chave'});
+      try{const x=DriveApp.getFileById(String(b.id));if(!/^supabase_backup_\d{4}-\d{2}-\d{2}\.json$/.test(x.getName()))return resp_({ok:false,erro:'nome'});
+        return resp_({ok:true,nome:x.getName(),dados:JSON.parse(x.getBlob().getDataAsString())})}catch(x){return resp_({ok:false,erro:String(x).slice(0,120)})}
+    }
     const cod=String(parseInt(b.rep,10));
     const GT_={recado:1,visto_lista:1,gfotos:1,gfoto:1};   // pedidos que o gestor faz com a chave dele (sem representante)
     if(!(b.k===CHAVE_GESTOR&&GT_[b.t])&&(!/^\d+$/.test(cod)||b.k!==chaveRep_(cod)))return resp_({ok:false,erro:'chave'});
@@ -289,6 +302,7 @@ function doGet(e){
     const a=arq_(f,'backup_'+cod+'.json');
     return resp_({ok:true,backup:a?JSON.parse(a.getBlob().getDataAsString()):null});
   }
+  if(p.a==='versao')return resp_({ok:true,v:VERSAO});   // v302: só a versão do código (sem dados)
   if(p.a==='emails'){if(!okRet_(p.k))return resp_({ok:false,erro:'chave'});return resp_({ok:true,emails:emails_(f)})}
   if(p.a==='lista'||p.a==='pdf'||p.a==='ping'){
     if(!okRet_(p.k))return resp_({ok:false,erro:'chave'});
@@ -318,4 +332,30 @@ function instalarGatilhoSemanal(){
   ScriptApp.getProjectTriggers().forEach(function(t){if(t.getHandlerFunction()==='backupSemanal')ScriptApp.deleteTrigger(t)});
   ScriptApp.newTrigger('backupSemanal').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(7).create();
   Logger.log('Backup semanal ligado: todo domingo por volta das 7h.');
+}
+
+// ---- v302 · cópia de segurança dos dados da nuvem (Supabase) no Google Drive
+const SB_URL='https://szneqimcdesnwudzjfky.supabase.co',SB_PUB='sb_publishable_Bj6MFmIdvPoXSYMuB6TEJw_1Jc72QJS';   // endereço e chave pública (as mesmas do drive.json)
+function sbbkSalva_(d,por){
+  if(!d||d.formato!==1||!d.tabelas)return {ok:false,erro:'arquivo'};
+  const f=pasta_(),hoje=Utilities.formatDate(new Date(+d.t||Date.now()),'America/Sao_Paulo','yyyy-MM-dd'),nome='supabase_backup_'+hoje+'.json';
+  d.por=String(por||'').slice(0,30);const txt=JSON.stringify(d);grava_(f,nome,txt);
+  const lim=Date.now()-30*864e5,it=f.searchFiles('title contains "supabase_backup_"');while(it.hasNext()){const a=it.next();if(a.getDateCreated().getTime()<lim)a.setTrashed(true)}
+  return {ok:true,nome:nome,tam:txt.length};
+}
+function sbbkLista_(){
+  const out=[],it=pasta_().searchFiles('title contains "supabase_backup_"');
+  while(it.hasNext()){const x=it.next();if(/^supabase_backup_\d{4}-\d{2}-\d{2}\.json$/.test(x.getName()))out.push({id:x.getId(),nome:x.getName(),t:x.getLastUpdated().getTime(),tam:x.getSize()})}
+  out.sort(function(a,b){return b.t-a.t});return out.slice(0,40);
+}
+/** Opcional: cópia diária mesmo sem ninguém abrir o painel. Rode instalarBackupSupabase() uma vez. */
+function backupSupabaseDiario(){
+  const r=UrlFetchApp.fetch(SB_URL+'/rest/v1/rpc/sb_backup',{method:'post',contentType:'application/json',headers:{apikey:SB_PUB,Authorization:'Bearer '+SB_PUB},payload:JSON.stringify({p_k:CHAVE_GESTOR,p_acao:'exportar'}),muteHttpExceptions:true});
+  const d=JSON.parse(r.getContentText());if(!d||!d.ok)throw new Error('Supabase não respondeu: '+r.getContentText().slice(0,120));
+  const s=sbbkSalva_(d,'automático');Logger.log('Cópia salva: '+s.nome);return s;
+}
+function instalarBackupSupabase(){
+  ScriptApp.getProjectTriggers().forEach(function(t){if(t.getHandlerFunction()==='backupSupabaseDiario')ScriptApp.deleteTrigger(t)});
+  ScriptApp.newTrigger('backupSupabaseDiario').timeBased().everyDays(1).atHour(3).create();
+  Logger.log('Cópia diária ligada: todo dia por volta das 3h.');
 }
