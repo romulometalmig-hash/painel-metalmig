@@ -1,0 +1,3 @@
+Trabalho em andamento: avisos com o app fechado (v299). NAO publicar sem testar.
+Arquivos alterados neste branch = resultado do build299 (dormente: so liga com "push" em drive.json).
+Falta: servidor Supabase (tabela push_subs, RPC sb_push, Edge Function enviar-aviso) e chaves VAPID privadas (nao ficam aqui).
