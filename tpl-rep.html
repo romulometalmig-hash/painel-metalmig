@@ -7065,7 +7065,7 @@ window.lcRelPos=function(w,S){
  window.lcReatNome=id=>{const p=R.p[id];return p?p.nome:''};
  const cobG=()=>{const hj=dn(hoje()),G=new Map(),add=(c,it)=>{if(!G.has(c))G.set(c,[]);G.get(c).push(it)};
   Object.keys(R.t).forEach(code=>{const t=ult(code);if(!t||t.dest!=='rep'||t.st!=='aguard')return;const ci=CI.get(code);if(ci==null)return;const p=R.p[t.pid];add(+t.cod,{n:p?p.nome:tc(D.cli[ci][1]),dr:t.resp?dn(t.resp)-hj:0,tp:'♻ Reativação',cid:D.cli[ci][2]||''})});
-  try{(window.lcProsp?lcProsp.load():[]).forEach(p=>{if(!p.rq||p.ac||!(+p.rep)||['sem','pedido','cadastrado'].includes(p.st))return;add(+p.rep,{n:p.nome,dr:dn(p.rq)-hj,tp:'🆕 Cliente novo',cid:p.cid||''})})}catch(e){}
+  try{(window.lcProsp?lcProsp.load():[]).forEach(p=>{if(!p.rq||p.ac||!(+p.rep)||['sem','pedido','cadastrado'].includes(p.st))return;add(+p.rep,{n:p.nome,dr:dn(p.rq)-hj,tp:'🆕 Loja nova da Receita',cid:p.cid||''})})}catch(e){}
   return [...G.entries()].map(([cod,l])=>({cod,l:l.sort((a,b)=>a.dr-b.dr)})).filter(g=>g.l.some(x=>x.dr<=2)).sort((a,b)=>a.l[0].dr-b.l[0].dr)};
  const cobW=dr=>dr<0?'prazo vencido há '+(-dr)+' dia'+(dr<-1?'s':''):dr===0?'vence hoje':dr===1?'vence amanhã':'vence em '+dr+' dias';
  window.lcCobrar=function(){const rows=cobG();if(!rows.length)return '';const nAtr=rows.reduce((s,g)=>s+g.l.filter(x=>x.dr<0).length,0);
@@ -11271,7 +11271,7 @@ setInterval(()=>{ if(!document.hidden) lcDbMarca(); },500);
   if(d<0)return tag('Prazo vencido há '+(-d)+' dia'+(d<-1?'s':''),'#C62828','O prazo para responder terminou. Responda agora para a Metalmig saber.');
   if(d===0)return tag('Responda hoje','#C62828','Hoje é o último dia para responder.');
   return tag('Responda até '+br(lim)+' · faltam '+d+' dia'+(d>1?'s':''),d<=2?'#8a5a00':'#1F4E78','Se você não responder até esta data, a Metalmig cobra a resposta.')};
- const ttag=p=>p.reat?tag('♻ Reativação','#1F4E78','Cliente que já comprou da Metalmig e ficou parado. A Metalmig passou para você tentar reativar.'):tag('🆕 Cliente novo','#5E35B1','Empresa que ainda não é cliente da Metalmig e nunca foi contatada. Vem da Receita (CNPJ novo) ou é indicada pela Metalmig.');
+ const ttag=p=>p.reat?tag('♻ Reativação','#1F4E78','Cliente que já comprou da Metalmig e ficou parado. A Metalmig passou para você tentar reativar.'):tag('🆕 Loja nova da Receita','#5E35B1','Empresa que ainda não é cliente da Metalmig e nunca foi contatada. Vem da Receita Federal (CNPJ novo) ou é indicada pela Metalmig.');
  // ---- blocos do cartão
  const quadro=(k,b,s)=>`<div><small>${k}</small><b>${b}</b>${s?'<span>'+s+'</span>':''}</div>`;
  function sobre(p){const n=p.nv;if(!n&&p.reat)return '';
@@ -11335,10 +11335,10 @@ setInterval(()=>{ if(!document.hidden) lcDbMarca(); },500);
   if(S.f==='hoje'){and=and.filter(p=>{const d=MP.due(p);return d&&d<=H});enc=[]}else if(S.f==='ped'){and=[];enc=enc.filter(p=>p.st==='pedido')}else if(S.f==='sem'){and=[];enc=enc.filter(p=>p.st==='sem')}
   const at=P.filter(p=>{const d=MP.due(p);return d&&d<H}),hj=P.filter(p=>MP.due(p)===H),ped=P.filter(p=>p.st==='pedido'),ab=P.filter(p=>!MP.closed(p));
   const env=MP.LOC()._env?new Date(MP.LOC()._env):null,MSG=MP.MSG();
-  o.innerHTML=`<div class="vmh"><h2>📞 Clientes repassados pela Metalmig</h2><p>Clientes que a Metalmig repassou ou indicou para você: ♻ Reativação (já compraram antes) e 🆕 Cliente novo (lojas que ainda não compram). Responda se vai atender e registre cada contato; o resultado vai para a Metalmig automaticamente.</p></div>
+  o.innerHTML=`<div class="vmh"><h2>📞 Clientes repassados pela Metalmig</h2><p>Clientes que a Metalmig repassou ou indicou para você: ♻ Reativação (já compraram antes) e 🆕 Loja nova da Receita (lojas que ainda não compram). Tudo o que a Metalmig enviou para você fica aqui. Responda se vai atender e registre cada contato; o resultado vai para a Metalmig automaticamente.</p></div>
   ${MP.bk()?`<div style="background:#e6f4ea;color:#1b6b34;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:10px">${MSG?E(MSG):env?'✔ Enviado à Metalmig às '+String(env.getHours()).padStart(2,'0')+':'+String(env.getMinutes()).padStart(2,'0')+' · seus registros também ficam salvos neste aparelho':'Seus registros ficam salvos neste aparelho e são enviados à Metalmig.'}</div>`:`<div style="background:#fff8ec;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:10px">Seus registros ficam salvos neste aparelho. O envio automático à Metalmig será ativado na sua próxima página.</div>`}
   <div style="display:flex;gap:8px;margin-bottom:10px">${[[esp.length,'aguardam resposta','#C62828','Clientes que a Metalmig enviou e esperam você responder se vai atender.'],[at.length,'atrasados','#C62828','Contatos combinados cuja data já passou.'],[hj.length,'para hoje','#E65100','Contatos combinados para hoje.'],[ab.length-P.filter(p=>MP.pend(p)).length,'em andamento','#1F4E78','Clientes que você aceitou e está atendendo.'],[ped.length,'pedidos','#2E7D32','Clientes que fizeram pedido.']].map(x=>`<div title="${E(x[3])}" style="flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;font-size:12px"><b style="display:block;font-size:22px;color:${x[2]}">${x[0]}</b>${x[1]}</div>`).join('')}</div>
-  <div class="d9f">${[['todos','Todos ('+P.length+')'],['r','♻ Repassados ('+nR+')'],['n','🆕 Clientes novos ('+nN+')']].map(x=>`<button data-t="${x[0]}" class="${S.t===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+  <div class="d9f">${[['todos','Todos ('+P.length+')'],['r','♻ Repassados ('+nR+')'],['n','🆕 Lojas novas ('+nN+')']].map(x=>`<button data-t="${x[0]}" class="${S.t===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
   <div class="d9f">${[['todos','Todos'],['hoje','Hoje e atrasados'],['ped','Fizeram pedido'],['sem','Sem interesse']].map(x=>`<button data-f="${x[0]}" class="${S.f===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
   ${esp.length?`<div class="d9h" style="margin-top:4px">⏳ Aguardando minha resposta (${esp.length})</div>${esp.map((p,i)=>card2(p,i===0)).join('')}`:''}
   ${and.length?`<div class="d9h">▶ Em andamento (${and.length})</div>${and.map(p=>card2(p,false)).join('')}`:''}
