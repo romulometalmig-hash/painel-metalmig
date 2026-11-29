@@ -10,7 +10,7 @@ Se trocar as chaves VAPID de novo, todos os aparelhos precisam ativar de novo.
 
 Para ligar no piloto: em drive.json, "push": [codigos dos representantes] (gestor e rep leem a mesma lista).
 
-PUBLICADO no main em 29/11/2026 com "push": [] (desligado para todos).
+PUBLICADO no main em 29/11/2026. Ligado no mesmo dia para todos os representantes da lista "reps" (35).
 Testes de ida e volta feitos com chaves temporarias (rep 99999), ja apagadas.
 Para ligar: trocar "push": [] por "push": [20002, 20019] (exemplo) no drive.json e publicar.
 Para desligar: voltar para "push": [].
