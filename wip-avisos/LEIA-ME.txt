@@ -1,3 +1,11 @@
 Trabalho em andamento: avisos com o app fechado (v299). NAO publicar sem testar.
 Arquivos alterados neste branch = resultado do build299 (dormente: so liga com "push" em drive.json).
-Falta: servidor Supabase (tabela push_subs, RPC sb_push, Edge Function enviar-aviso) e chaves VAPID privadas (nao ficam aqui).
+
+Servidor Supabase (projeto Sasi) - FEITO em 29/11/2026:
+- tabela push_subs + funcao sb_push (wip-avisos/supabase/push_subs.sql)
+- Edge Function enviar-aviso publicada, verify_jwt=false (wip-avisos/supabase/enviar-aviso/index.ts)
+- segredos VAPID_PUBLIC / VAPID_PRIVATE / VAPID_SUBJECT gravados no Supabase (a privada NAO fica no git)
+- chave publica nova ja trocada no tpl-rep.html (a chave publica so existe ali; g-/d- nao usam)
+Se trocar as chaves VAPID de novo, todos os aparelhos precisam ativar de novo.
+
+Para ligar no piloto: em drive.json, "push": [codigos dos representantes] (gestor e rep leem a mesma lista).
