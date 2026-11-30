@@ -1,6 +1,6 @@
 // MM-BACKEND
 // Caixa de correio Metalmig - cole em script.google.com e implante como Aplicativo da Web
-const VERSAO='v327';
+const VERSAO='v328';
 const COPIA_PEDIDOS='pedidos@metalurgicametalmig.com.br';   // v327: cópia dos e-mails de cancelamento
 const MOTIVOS_CANC={credito:'Problema de crédito',cliente:'Cancelado a pedido do cliente',diretoria:'Cancelado a pedido da diretoria'};
 const PASTA='Backups Metalmig';
@@ -79,7 +79,8 @@ function avisoDig_(r){
     const em=emails_(pasta_());
     const para=String(em[String(r.rep)]||'').trim().toLowerCase(),cli=String(r.emCli||'').trim().toLowerCase();
     const okP=mailOk_(para),okC=mailOk_(cli);
-    if(!okP&&!okC)return {st:'sem-email',ts:ts};
+    const cp=function(x){return [x,COPIA_PEDIDOS].filter(function(v,i,a){return v&&a.indexOf(v)===i}).join(',')};   // v327: cópia de tudo para pedidos@
+    if(!okP&&!okC){try{MailApp.sendEmail({to:COPIA_PEDIDOS,cc:Session.getEffectiveUser().getEmail(),subject:'✔ Pedido digitado – '+String(r.cliNome||'')+(r.erp?' (nº '+r.erp+')':'')+' · sem e-mail do representante',htmlBody:'<p>O pedido '+esc_(r.num)+' ('+esc_(r.cliNome)+', '+moeda_(r.geral)+', representante '+esc_(r.repNome)+') foi digitado. Nº na Metalmig: '+esc_(r.erp||'')+'. O representante não tem e-mail cadastrado.</p>',name:'Metalmig'})}catch(x){}return {st:'sem-email',ts:ts}}
     const nome=String(r.repNome||'').replace(/\s*-?\s*INATIVO/i,'').trim().split(' ')[0]||'';
     const dono=Session.getEffectiveUser().getEmail();
     const erp=String(r.erp||'');
@@ -87,8 +88,8 @@ function avisoDig_(r){
     const dados='<p>'+(erp?'<b>Nº do pedido na Metalmig:</b> '+esc_(erp)+'<br>':'')+'<b>Pedido nº:</b> '+esc_(r.num)+'<br>'+(r.fat?'<b>Faturamento:</b> '+esc_(r.fat)+'<br>':'')+(r.cob?'<b>Cobrança:</b> '+esc_(r.cob)+'<br>':'')+'<b>Total:</b> '+moeda_(r.geral)+'</p>'
       +(linhas?'<table style="border-collapse:collapse;width:100%;font-size:13.5px"><tr style="background:#f1f4f8"><th style="padding:5px 8px;text-align:left">Item</th><th style="padding:5px 8px;text-align:right">Qtd</th><th style="padding:5px 8px;text-align:right">Valor</th></tr>'+linhas+'</table>':'');
     const cab='<div style="font-family:Arial,sans-serif;font-size:15px;color:#1b2b3d;max-width:560px">',rod='<p style="color:#5d6f84;font-size:13px">Qualquer dúvida, responda este e-mail.</p><p>Metalmig</p></div>';
-    if(okP)MailApp.sendEmail({to:para,cc:dono,subject:'✔ Pedido digitado – '+String(r.cliNome||'')+(erp?' (nº '+erp+')':''),htmlBody:cab+'<p>Olá'+(nome?', '+esc_(nome):'')+'!</p><p>O pedido do cliente <b>'+esc_(r.cliNome)+'</b> foi <b>digitado na Metalmig</b>.</p>'+dados+rod,name:'Metalmig',replyTo:dono});
-    if(okC)MailApp.sendEmail({to:cli,cc:dono,subject:'Seu pedido foi recebido e digitado na Metalmig'+(erp?' (nº '+erp+')':''),htmlBody:cab+'<p>Olá!</p><p>O pedido de <b>'+esc_(r.cliNome)+'</b> foi <b>recebido e digitado na Metalmig</b>.</p>'+dados+rod,name:'Metalmig',replyTo:dono});
+    if(okP)MailApp.sendEmail({to:para,cc:cp(dono),subject:'✔ Pedido digitado – '+String(r.cliNome||'')+(erp?' (nº '+erp+')':''),htmlBody:cab+'<p>Olá'+(nome?', '+esc_(nome):'')+'!</p><p>O pedido do cliente <b>'+esc_(r.cliNome)+'</b> foi <b>digitado na Metalmig</b>.</p>'+dados+rod,name:'Metalmig',replyTo:dono});
+    if(okC)MailApp.sendEmail({to:cli,cc:okP?dono:cp(dono),subject:'Seu pedido foi recebido e digitado na Metalmig'+(erp?' (nº '+erp+')':''),htmlBody:cab+'<p>Olá!</p><p>O pedido de <b>'+esc_(r.cliNome)+'</b> foi <b>recebido e digitado na Metalmig</b>.</p>'+dados+rod,name:'Metalmig',replyTo:dono});
     return {st:'enviado',ts:ts,para:okP?para:'',cli:okC?cli:''};
   }catch(x){return {st:'erro',ts:ts,erro:String(x).slice(0,120)}}
 }
