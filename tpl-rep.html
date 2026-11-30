@@ -12219,4 +12219,26 @@ window.lcN9Render=function(o,H){
  setTimeout(tick,600);setInterval(tick,1500);
 }catch(e){console.error('lcmes init',e)}})();
 </script>
+
+<script>
+// ===== v317 · Falta enviar: botão "Já chegou, tirar da fila" para pedido que já está na Metalmig =====
+(function(){try{
+ if(window.__lcFT)return;window.__lcFT=1;
+ const Es=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const brl=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ window.lcFilaTira=function(id){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/^metalmig_pedidos_.*_drvq$/.test(k||''))continue;
+   const a=JSON.parse(localStorage.getItem(k)||'[]')||[],b=a.filter(x=>String(x)!==String(id));if(b.length!==a.length){localStorage.setItem(k,JSON.stringify(b));n++}}}catch(e){console.error('lcFilaTira',e)}return n};
+ const orig=window.lcFilaDet;
+ window.lcFilaDet=function(){try{const l=window.lcFilaItens?window.lcFilaItens():[];if(!l.length)return '';const n0=new Date(),hj=new Date(n0-n0.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  return '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #e3e9f2"><div style="font-size:11px;font-weight:700;color:#5b6b82;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Pedido'+(l.length>1?'s':'')+' que falta'+(l.length>1?'m':'')+' enviar</div>'
+  +l.map(o=>'<div class="lcft" style="border:1px solid #dbe3ef;background:#f8fafd;border-radius:10px;padding:9px 11px;margin-bottom:6px"><b style="font-size:14px">'+(o.n?'Pedido nº '+Es(o.n)+' · ':'')+Es(o.cli)+'</b>'
+   +'<div style="font-size:12.5px;color:#5b6b82;margin-top:2px">'+[o.x?Es(o.x):'',o.v!=null?brl(o.v)+' (sem impostos)':'',o.d?(o.d===hj?'feito hoje':'feito em '+o.d.split('-').reverse().join('/'))+(o.h?' às '+Es(o.h):''):''].filter(Boolean).join(' · ')+'</div>'
+   +'<span style="display:inline-block;font-size:11px;background:#fef3c7;color:#92400e;border-radius:8px;padding:1px 7px;margin-top:4px">'+(o.alt?'⏳ alteração aguardando envio':'⏳ aguardando envio')+'</span>'
+   +'<div style="margin-top:8px"><button type="button" class="lcft-b" data-id="'+Es(o.t)+'" style="border:1px solid #c5d0e3;background:#fff;color:#1F4E78;border-radius:10px;padding:7px 11px;font:700 12.5px Arial;cursor:pointer" title="Use só se você já viu este pedido na lista de Pedidos recebidos. O pedido continua guardado neste aparelho; só sai da fila de envio.">Já chegou à Metalmig: tirar da fila</button></div></div>').join('')
+  +(l.length>1?'<div style="font-size:12px;color:#6b7a90">Do mais antigo para o mais novo.</div>':'')+'</div>'}catch(e){console.error('lcFilaDet',e);return orig?orig():''}};
+ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.lcft-b');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Confirmar: este pedido já está nos Pedidos recebidos?';b.style.background='#fff7e6';b.style.borderColor='#e0a100';return}
+  window.lcFilaTira(b.dataset.id);const c=b.closest('.lcft');if(c)c.innerHTML='<b style="color:#2e7d32">✔ Tirado da fila de envio.</b> <span style="font-size:12.5px;color:#5b6b82">O pedido continua guardado aqui.</span>'},true);
+}catch(e){console.error('lcFT',e)}})();
+</script>
 </body></html>
