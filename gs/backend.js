@@ -1,6 +1,8 @@
 // MM-BACKEND
 // Caixa de correio Metalmig - cole em script.google.com e implante como Aplicativo da Web
-const VERSAO='v326';
+const VERSAO='v327';
+const COPIA_PEDIDOS='pedidos@metalurgicametalmig.com.br';   // v327: cópia dos e-mails de cancelamento
+const MOTIVOS_CANC={credito:'Problema de crédito',cliente:'Cancelado a pedido do cliente',diretoria:'Cancelado a pedido da diretoria'};
 const PASTA='Backups Metalmig';
 const PASTA_PED='Pedidos recebidos';   // pedidos dos representantes (PDF + dados)
 
@@ -88,6 +90,22 @@ function avisoDig_(r){
     if(okP)MailApp.sendEmail({to:para,cc:dono,subject:'✔ Pedido digitado – '+String(r.cliNome||'')+(erp?' (nº '+erp+')':''),htmlBody:cab+'<p>Olá'+(nome?', '+esc_(nome):'')+'!</p><p>O pedido do cliente <b>'+esc_(r.cliNome)+'</b> foi <b>digitado na Metalmig</b>.</p>'+dados+rod,name:'Metalmig',replyTo:dono});
     if(okC)MailApp.sendEmail({to:cli,cc:dono,subject:'Seu pedido foi recebido e digitado na Metalmig'+(erp?' (nº '+erp+')':''),htmlBody:cab+'<p>Olá!</p><p>O pedido de <b>'+esc_(r.cliNome)+'</b> foi <b>recebido e digitado na Metalmig</b>.</p>'+dados+rod,name:'Metalmig',replyTo:dono});
     return {st:'enviado',ts:ts,para:okP?para:'',cli:okC?cli:''};
+  }catch(x){return {st:'erro',ts:ts,erro:String(x).slice(0,120)}}
+}
+// ---- v327 · pedido cancelado: e-mail ao representante, com cópia para o gestor e para pedidos@
+function avisoCanc_(r){
+  const ts=new Date().toISOString();
+  try{
+    const em=emails_(pasta_()),para=String(em[String(r.rep)]||'').trim().toLowerCase(),okP=mailOk_(para);
+    const nome=String(r.repNome||'').replace(/\s*-?\s*INATIVO/i,'').trim().split(' ')[0]||'';
+    const dono=Session.getEffectiveUser().getEmail(),mot=(r.cancelado&&r.cancelado.motivo)||'';
+    const dados='<p><b>Pedido nº:</b> '+esc_(r.num)+(r.erp?'<br><b>Nº na Metalmig:</b> '+esc_(r.erp):'')+'<br><b>Cliente:</b> '+esc_(r.cliNome)+'<br><b>Total:</b> '+moeda_(r.geral)+'<br><b>Representante:</b> '+esc_(r.repNome)+'</p>';
+    const cab='<div style="font-family:Arial,sans-serif;font-size:15px;color:#1b2b3d;max-width:560px">',rod='<p style="color:#5d6f84;font-size:13px">Qualquer dúvida, responda este e-mail.</p><p>Metalmig</p></div>';
+    const corpo=cab+'<p>Olá'+(okP&&nome?', '+esc_(nome):'')+'!</p><p>O pedido do cliente <b>'+esc_(r.cliNome)+'</b> foi <b>cancelado</b>.</p><p><b>Motivo:</b> '+esc_(mot)+'</p>'+dados+rod;
+    const assunto='✖ Pedido cancelado – '+String(r.cliNome||'')+' (pedido '+String(r.num||'')+')';
+    const cc=[dono,COPIA_PEDIDOS].filter(function(x,i,a){return x&&a.indexOf(x)===i&&x!==para}).join(',');
+    MailApp.sendEmail({to:okP?para:COPIA_PEDIDOS,cc:okP?cc:(dono&&dono!==COPIA_PEDIDOS?dono:''),subject:assunto,htmlBody:corpo,name:'Metalmig',replyTo:dono});
+    return {st:'enviado',ts:ts,para:okP?para:'',copia:COPIA_PEDIDOS};
   }catch(x){return {st:'erro',ts:ts,erro:String(x).slice(0,120)}}
 }
 // ---- pedidos recebidos
@@ -184,21 +202,33 @@ function doPost(e){
         achou=true;
         if(b.campo==='impresso')l[i].impresso=b.valor?new Date().toISOString():null;
         else if(b.campo==='digitado'){
-          if(b.valor){l[i].digitado=new Date().toISOString();l[i].erp=String(b.erp||'').slice(0,30);l[i].por=String(b.por||'').slice(0,40);l[i].aviso=null;
+          if(b.valor){l[i].digitado=new Date().toISOString();l[i].dig1=true;l[i].erp=String(b.erp||'').slice(0,30);l[i].por=String(b.por||'').slice(0,40);l[i].aviso=null;
             const ec=String(b.emCli||'').trim().toLowerCase();l[i].emCli=mailOk_(ec)?ec:'';
             const er=String(b.emRep||'').trim().toLowerCase();if(mailOk_(er)){const cm=emails_(f);cm[String(l[i].rep)]=er;grava_(f,'emails_reps.json',JSON.stringify(cm))}
             if(b.avisar){av=avisoDig_(l[i]);l[i].aviso=av}}
-          else{l[i].digitado=null;l[i].erp='';l[i].por='';l[i].aviso=null;l[i].emCli=''}
+          else if(l[i].cancelado){/* pedido cancelado não volta */}else{l[i].digitado=null;l[i].erp='';l[i].por='';l[i].aviso=null;l[i].emCli=''}
         }else if(b.campo==='aviso'){if(l[i].digitado){const ec=String(b.emCli||'').trim().toLowerCase();if(mailOk_(ec))l[i].emCli=ec;const er=String(b.emRep||'').trim().toLowerCase();if(mailOk_(er)){const cm=emails_(f);cm[String(l[i].rep)]=er;grava_(f,'emails_reps.json',JSON.stringify(cm))}av=avisoDig_(l[i]);l[i].aviso=av}}
         break;
       }
       if(achou)grava_(p,'indice.json',JSON.stringify(l));
       return resp_({ok:achou,aviso:av});
     }
+    if(b.t==='cancelar'){     // v327: só o gestor cancela pedido, com motivo; avisa o representante e manda cópia para pedidos@
+      if(b.k!==CHAVE_GESTOR)return resp_({ok:false,erro:'chave'});
+      const mot=MOTIVOS_CANC[String(b.motivo||'')];if(!mot)return resp_({ok:false,erro:'motivo'});
+      const p=pastaPed_(),l=lerIdx_(p);let achou=false,jaC=false,av=null,can=null;
+      for(let i=0;i<l.length;i++)if(l[i].key===b.key){
+        achou=true;if(l[i].cancelado){jaC=true;can=l[i].cancelado;break}
+        can={ts:new Date().toISOString(),motivo:mot,cod:String(b.motivo),por:String(b.por||'Gestor').slice(0,40)};l[i].cancelado=can;
+        av=avisoCanc_(l[i]);l[i].cancelado.aviso=av;can=l[i].cancelado;break}
+      if(achou&&!jaC)grava_(p,'indice.json',JSON.stringify(l));
+      return resp_({ok:achou&&!jaC,erro:jaC?'ja':(achou?'':'nao'),cancelado:can});
+    }
     if(b.t==='apagar'){       // v266: só o gestor apaga pedido (teste). Sai da lista; PDF e dados vão para a lixeira do Drive (30 dias para recuperar)
       if(b.k!==CHAVE_GESTOR)return resp_({ok:false,erro:'chave'});
       const p=pastaPed_(),l=lerIdx_(p),n=[];let ok=false;
       for(let i=0;i<l.length;i++){
+        if(l[i].key===b.key&&(l[i].digitado||l[i].dig1||l[i].cancelado))return resp_({ok:false,erro:'digitado'});   // v327: pedido digitado ou cancelado nunca mais é apagado
         if(l[i].key===b.key){ok=true;try{DriveApp.getFileById(l[i].pdfId).setTrashed(true)}catch(x){}try{DriveApp.getFileById(l[i].jsonId).setTrashed(true)}catch(x){}}
         else n.push(l[i]);
       }
@@ -275,7 +305,7 @@ function doPost(e){
       return resp_({ok:true,key:chave});
     }
     if(b.t==='ped_st'){       // v265: representante vê quais pedidos dele já foram digitados na Metalmig
-      const st={};lerIdx_(pastaPed_()).forEach(function(r){if(String(r.rep)===cod&&r.digitado)st[r.id]={erp:r.erp||'',dig:r.digitado,por:r.por||''}});
+      const st={};lerIdx_(pastaPed_()).forEach(function(r){if(String(r.rep)===cod&&(r.digitado||r.cancelado))st[r.id]={erp:r.erp||'',dig:r.digitado||(r.cancelado&&r.cancelado.ts)||'',por:r.por||'',canc:r.cancelado?{ts:r.cancelado.ts,motivo:r.cancelado.motivo}:null}});
       return resp_({ok:true,st:st});
     }
     if(b.t==='obj_get'){      // representante recebe só o que é dele
