@@ -1,6 +1,6 @@
 // MM-BACKEND
 // Caixa de correio Metalmig - cole em script.google.com e implante como Aplicativo da Web
-const VERSAO='v316';
+const VERSAO='v326';
 const PASTA='Backups Metalmig';
 const PASTA_PED='Pedidos recebidos';   // pedidos dos representantes (PDF + dados)
 
@@ -306,6 +306,15 @@ function doGet(e){
   }
   if(p.a==='versao')return resp_({ok:true,v:VERSAO});   // v302: só a versão do código (sem dados)
   if(p.a==='emails'){if(!okRet_(p.k))return resp_({ok:false,erro:'chave'});return resp_({ok:true,emails:emails_(f)})}
+  if(p.a==='rasc'){          // v326: rascunhos parados dos representantes (só leitura; vêm da cópia na nuvem de cada um)
+    if(!okRet_(p.k))return resp_({ok:false,erro:'chave'});
+    const out=[],it=f.searchFiles('title contains "rep_sync_"');
+    while(it.hasNext()){const x=it.next(),m=/^rep_sync_(\d+)\.json$/.exec(x.getName());if(!m)continue;
+      try{const o=JSON.parse(x.getBlob().getDataAsString()),ls=o.ls||{};
+        Object.keys(ls).forEach(function(k){if(!/^metalmig_pedidos_.*_pedidos$/.test(k))return;let a=[];try{a=JSON.parse(ls[k])}catch(e){}if(!Array.isArray(a))return;
+          a.forEach(function(q){if(q&&q.rasc)out.push({rep:+m[1],p:q})})})}catch(e){}}
+    return resp_({ok:true,agora:Date.now(),lista:out});
+  }
   if(p.a==='lista'||p.a==='pdf'||p.a==='ping'){
     if(!okRet_(p.k))return resp_({ok:false,erro:'chave'});
     const pp=pastaPed_();
