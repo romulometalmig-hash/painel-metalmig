@@ -116,7 +116,7 @@ def main():
     itens = []
     for cnpj, v in achados.items():
         nome = (v['f'] or razao.get(v['b'], '') or 'CNPJ ' + cnpj).title()
-        itens.append([cnpj, nome, '%s-%s-%s' % (v['a'][:4], v['a'][4:6], v['a'][6:8]), v['c'], v['u'], v['bai'].title(), v['e'].title(), v['t'], v['n'], v['cep']])
+        itens.append([cnpj, nome, '%s-%s-%s' % (v['a'][:4], v['a'][4:6], v['a'][6:8]), v['c'], v['u'], v['bai'].title(), v['e'].title(), v['t'], v['n'], v['cep'], razao.get(v['b'], '').title(), (v['f'] or '').title()])
     itens.sort(key=lambda x: x[2], reverse=True)
     json.dump({'gerado': HOJE.isoformat(), 'mes_base': mes, 'janela_dias': JANELA, 'total': len(itens), 'itens': itens},
               open(os.path.join(SAIDA, 'lojas_novas.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
