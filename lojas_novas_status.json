@@ -1,5 +1,5 @@
 {
- "rodou_em": "2026-11-29",
+ "rodou_em": "2026-11-30",
  "ok": false,
  "tentativas": [
   "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-11/Estabelecimentos0.zip -> <urlopen error [Errno 104] Connection reset by peer>",
