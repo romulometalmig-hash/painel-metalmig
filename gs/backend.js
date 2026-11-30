@@ -1,6 +1,6 @@
 // MM-BACKEND
 // Caixa de correio Metalmig - cole em script.google.com e implante como Aplicativo da Web
-const VERSAO='v328';
+const VERSAO='v331';
 const COPIA_PEDIDOS='pedidos@metalurgicametalmig.com.br';   // v327: cópia dos e-mails de cancelamento
 const MOTIVOS_CANC={credito:'Problema de crédito',cliente:'Cancelado a pedido do cliente',diretoria:'Cancelado a pedido da diretoria'};
 const PASTA='Backups Metalmig';
@@ -299,7 +299,7 @@ function doPost(e){
       const pdf=p.createFile(Utilities.newBlob(Utilities.base64Decode(b.pdf),'application/pdf',nome+'.pdf'));
       const js=p.createFile(nome+'.metalmig.txt',JSON.stringify({metalmig:1,tipo:'pedidos',rep:+cod,repNome:b.repNome,mes:b.mes,gerado:b.gerado,pedidos:[d]}),MimeType.PLAIN_TEXT);
       if(ant){try{DriveApp.getFileById(ant.pdfId).setTrashed(true);DriveApp.getFileById(ant.jsonId).setTrashed(true)}catch(x){}}
-      const reg={key:chave,ver:+b.ver||0,rep:+cod,repNome:b.repNome,id:b.id,num:b.num,rev:b.rev||0,data:b.data,hora:b.hora,cli:d.cli,cliNome:b.cliNome,cid:d.cid||'',geral:d.geral,liq:d.liq,pecas:d.pecas,fat:d.fat,cob:d.cob,frete:d.frete,obs:d.obs,vend:d.vend||'',vendNome:d.vendNome||'',itens:d.itens||[],recebido:new Date().toISOString(),pdfId:pdf.getId(),jsonId:js.getId(),impresso:null,digitado:null,revisado:!!ant};
+      const reg={key:chave,ver:+b.ver||0,rep:+cod,repNome:b.repNome,id:b.id,num:b.num,rev:b.rev||0,data:b.data,hora:b.hora,cli:d.cli,cliNome:b.cliNome,cid:d.cid||'',geral:d.geral,liq:d.liq,pecas:d.pecas,fat:d.fat,emp:String(d.emp||''),cob:d.cob,frete:d.frete,obs:d.obs,vend:d.vend||'',vendNome:d.vendNome||'',itens:d.itens||[],recebido:new Date().toISOString(),pdfId:pdf.getId(),jsonId:js.getId(),impresso:null,digitado:null,revisado:!!ant};
       if(i>=0)l[i]=reg;else l.unshift(reg);
       grava_(p,'indice.json',JSON.stringify(l));
       try{avisoReat_(d,b,ant)}catch(x){}
