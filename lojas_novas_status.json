@@ -1,14 +1,9 @@
 {
- "rodou_em": "2026-12-12",
- "ok": false,
- "tentativas": [
-  "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Estabelecimentos0.zip -> HTTP Error 404: Not Found",
-  "https://arquivos.receitafederal.gov.br/public.php/webdav/Dados/Cadastros/CNPJ/2026-12/Estabelecimentos0.zip -> HTTP Error 404: Not Found",
-  "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Estabelecimentos0.zip -> HTTP Error 404: Not Found",
-  "https://arquivos.receitafederal.gov.br/public.php/webdav/Dados/Cadastros/CNPJ/2026-12/Estabelecimentos0.zip -> HTTP Error 404: Not Found",
-  "https://arquivos.receitafederal.gov.br/dados/cnpj/dados_abertos_cnpj/2026-12/Estabelecimentos0.zip -> HTTP Error 404: Not Found",
-  "https://dadosabertos.rfb.gov.br/CNPJ/dados_abertos_cnpj/2026-12/Estabelecimentos0.zip -> <urlopen error timed out>"
- ],
- "erro": "BadZipFile: File is not a zip file",
- "mes_base": "2026-11"
+ "rodou_em": "2026-12-25",
+ "ok": true,
+ "tentativas": [],
+ "erro": "",
+ "mes_base": "2026-12",
+ "total": 34166,
+ "fechados": 645
 }
